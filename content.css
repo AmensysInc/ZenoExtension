@@ -1,0 +1,6 @@
+/* Styles for content script UI elements if needed */
+.job-extractor-highlight {
+  border: 2px solid #0073b1 !important;
+  background: rgba(0, 115, 177, 0.1) !important;
+}
+

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Extractor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    #job-extractor-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 450px;
+      height: 100vh;
+      background: #ffffff;
+      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+      z-index: 999999;
+      overflow-y: auto;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #job-extractor-sidebar header {
+      background: #2c3e50;
+      color: white;
+      padding: 16px 20px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #job-extractor-sidebar header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    #job-extractor-close {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    #job-extractor-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    #job-extractor-sidebar .container {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow-y: auto;
+      gap: 16px;
+    }
+
+    #job-extractor-sidebar .section {
+      background: #f9f9f9;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+
+    #job-extractor-sidebar .section h2 {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    #job-extractor-sidebar .info-box {
+      background: #e8f5e9;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #2e7d32;
+      margin-bottom: 12px;
+    }
+
+    #job-extractor-sidebar .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #job-extractor-sidebar label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    #job-extractor-sidebar input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    #job-extractor-sidebar .button-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #job-extractor-sidebar button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    #job-extractor-sidebar .btn-primary {
+      background: #4285f4;
+      color: white;
+    }
+
+    #job-extractor-sidebar .btn-primary:hover {
+      background: #357ae8;
+    }
+
+    #job-extractor-sidebar .btn-success {
+      background: #34a853;
+      color: white;
+    }
+
+    #job-extractor-sidebar .btn-success:hover {
+      background: #2d8f47;
+    }
+
+    #job-extractor-sidebar .btn-secondary {
+      background: #f1f1f1;
+      color: #333;
+    }
+
+    #job-extractor-sidebar .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    #job-extractor-sidebar .btn-reload {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    #job-extractor-sidebar .jobs-section {
+      flex: 1;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #job-extractor-sidebar #extracted-jobs-list {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 400px;
+      margin-bottom: 12px;
+    }
+
+    #job-extractor-sidebar .job-item {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #e0e0e0;
+      margin-bottom: 12px;
+    }
+
+    #job-extractor-sidebar .job-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    #job-extractor-sidebar .job-item-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin: 0;
+    }
+
+    #job-extractor-sidebar .job-detail {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    #job-extractor-sidebar .job-detail strong {
+      color: #333;
+    }
+
+    #job-extractor-sidebar .job-requirements {
+      font-size: 12px;
+      color: #555;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 8px;
+      background: #fafafa;
+      border-radius: 4px;
+      margin-top: 6px;
+    }
+
+    #job-extractor-sidebar .status {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+
+    #job-extractor-sidebar .status.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+
+    #job-extractor-sidebar .status.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+
+    #job-extractor-sidebar .status.warning {
+      background: #fff3e0;
+      color: #e65100;
+      display: block;
+    }
+
+    #job-extractor-sidebar .status.info {
+      background: #e3f2fd;
+      color: #1565c0;
+      display: block;
+    }
+
+    #job-extractor-sidebar .extract-section {
+      flex-shrink: 0;
+    }
+
+    /* Scrollbar styling */
+    #job-extractor-sidebar::-webkit-scrollbar,
+    #extracted-jobs-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    #job-extractor-sidebar::-webkit-scrollbar-track,
+    #extracted-jobs-list::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    #job-extractor-sidebar::-webkit-scrollbar-thumb,
+    #extracted-jobs-list::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+
+    #job-extractor-sidebar::-webkit-scrollbar-thumb:hover,
+    #extracted-jobs-list::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="job-extractor-sidebar">
+    <header>
+      <h1>Job Details Extractor</h1>
+      <button id="job-extractor-close" title="Close sidebar">×</button>
+    </header>
+    <div class="container">
+      <div class="section">
+        <h2>Configuration</h2>
+        <div class="info-box">
+          <p>✅ OpenAI API Key: <strong>Pre-configured</strong></p>
+          <p style="font-size: 11px; color: #666; margin-top: 4px;">The extension uses a built-in API key. No setup needed!</p>
+        </div>
+        <div class="input-group" style="margin-top: 12px;">
+          <label for="job-site-url">Job Site API URL (Auto-detected):</label>
+          <input type="text" id="job-site-url" placeholder="Will be detected from page...">
+          <div class="button-group" style="margin-top: 8px;">
+            <button id="save-url" class="btn-success">Save</button>
+            <button id="reload-url" class="btn-secondary btn-reload" title="Reload from current page">🔄</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section jobs-section">
+        <h2>Extracted Jobs (<span id="job-count">0</span>)</h2>
+        <div id="extracted-jobs-list"></div>
+        <div class="button-group" id="bulk-actions" style="display: none; margin-top: 10px;">
+          <button id="post-all-btn" class="btn-success">Post All Jobs</button>
+          <button id="clear-all-btn" class="btn-secondary">Clear All</button>
+        </div>
+      </div>
+
+      <div class="section extract-section">
+        <h2>Actions</h2>
+        <div class="button-group">
+          <button id="extract-btn" class="btn-primary">Extract from Current Page</button>
+          <button id="reload-btn" class="btn-secondary">🔄 Reload Page</button>
+        </div>
+        <div id="extraction-status" class="status"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

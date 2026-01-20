@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Job Details Extractor</h1>
+    </header>
+
+    <div class="section">
+      <h2>Configuration</h2>
+      <div class="info-box">
+        <p>✅ OpenAI API Key: <strong>Pre-configured</strong></p>
+        <p style="font-size: 11px; color: #666; margin-top: 4px;">The extension uses a built-in API key. No setup needed!</p>
+      </div>
+      <div class="input-group" style="margin-top: 12px;">
+        <label for="job-site-url">Job Site API URL (Auto-detected):</label>
+        <input type="text" id="job-site-url" placeholder="Will be detected from page...">
+        <button id="save-url">Save</button>
+        <button id="reload-url" class="btn-reload" title="Reload from current page">🔄</button>
+      </div>
+    </div>
+
+    <div class="section jobs-section">
+      <h2>Extracted Jobs (<span id="job-count">0</span>)</h2>
+      <div id="extracted-jobs-list"></div>
+      <div class="button-group" id="bulk-actions" style="display: none; margin-top: 10px;">
+        <button id="post-all-btn" class="btn-success">Post All Jobs</button>
+        <button id="clear-all-btn" class="btn-secondary">Clear All</button>
+      </div>
+    </div>
+
+    <div class="section extract-section">
+      <h2>Actions</h2>
+      <div class="button-group">
+        <button id="extract-btn" class="btn-primary">Extract from Current Page</button>
+        <button id="reload-btn" class="btn-secondary">🔄 Reload Page</button>
+      </div>
+      <div id="extraction-status" class="status"></div>
+    </div>
+
+    <div class="section" id="job-preview-section" style="display: none;">
+      <h2>Edit Job Details</h2>
+      <div class="job-form">
+        <div class="form-group">
+          <label for="job-title">Job Title:</label>
+          <input type="text" id="job-title" placeholder="e.g., Senior Software Engineer">
+        </div>
+        <div class="form-group">
+          <label for="job-role">Role:</label>
+          <input type="text" id="job-role" placeholder="e.g., Full-time, Remote">
+        </div>
+        <div class="form-group">
+          <label for="job-skills">Skills (comma-separated):</label>
+          <textarea id="job-skills" rows="3" placeholder="e.g., JavaScript, React, Node.js"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="job-requirements">Requirements:</label>
+          <textarea id="job-requirements" rows="5" placeholder="Job requirements and qualifications..."></textarea>
+        </div>
+        <div class="button-group">
+          <button id="save-job-btn" class="btn-success">Save Job</button>
+          <button id="post-single-btn" class="btn-success">Post This Job</button>
+          <button id="clear-btn" class="btn-secondary">Cancel</button>
+        </div>
+        <div id="post-status" class="status"></div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+
